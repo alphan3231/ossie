@@ -87,6 +87,21 @@ Vendor validators need to be installed in the environment where the script is ru
 uv run --with <package> validation/validate.py --vendor THOUGHTSPOT model.yaml
 ```
 
+## Validate an ontology release against its own schemas
+
+The ontology and mapping schemas use cross-schema references under the
+project's raw GitHub `main` URL. An editor or validator that fetches those
+URLs can mix schemas from different releases, even if you open a local
+schema file. In particular, an embedded semantic model may then be checked
+against the version on `main` rather than the release you selected.
+
+For a release check, unpack the matching Ossie source release (or check out
+its tag) and run the validator from that directory. Use the `--schema` paths
+in the examples above for ontology and mapping documents. The validator
+resolves the project's schema references against local files in that source
+tree rather than fetching `main`. When using another validator, configure its
+schema registry to resolve those references to files from the same release.
+
 See [the examples README](../examples/README.md) for sample documents,
 [the nonportable extensions spec](../extensions/nonportable_extensions.md) for the
 payload rules, and [the vendor registry](../extensions/vendors.md#validating-a-vendors-payload) for how a vendor
